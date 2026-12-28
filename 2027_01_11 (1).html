@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى حبيبتي بنان | عيد ميلاد سعيد 2027/01/11</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            mono: ['"Fira Code"', 'monospace'],
+          },
+          colors: {
+            cream: '#fff8f4',
+            rosePrimary: '#c05675',
+            roseDeep: '#8f3551',
+            goldAccent: '#d19d4e',
+            goldLight: '#f7e7c4',
+            ink: '#382028',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #fff8f4;
+      --rose-primary: #c05675;
+      --rose-deep: #8f3551;
+      --gold: #d19d4e;
+      --gold-light: #f7e7c4;
+      --text-ink: #382028;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      color: var(--text-ink);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(ellipse 65% 55% at 15% 15%, rgba(247, 231, 196, 0.55) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 85% 20%, rgba(192, 86, 117, 0.14) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 55% at 50% 90%, rgba(209, 157, 78, 0.16) 0%, transparent 65%);
+      overflow-x: hidden;
+    }
+
+    /* Ambient Canvas & Fallback Confetti Canvas */
+    #ambientCanvas, #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #ambientCanvas { z-index: 0; }
+    #confettiCanvas { z-index: 60; }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(255, 252, 249, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(209, 157, 78, 0.28);
+      box-shadow:
+        0 18px 45px -20px rgba(143, 53, 81, 0.18),
+        0 4px 16px -4px rgba(209, 157, 78, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .glass-header {
+      background: rgba(255, 248, 244, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(209, 157, 78, 0.22);
+    }
+
+    /* Gentle Float */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    .animate-float {
+      animation: floatSlow 5.2s ease-in-out infinite;
+    }
+
+    /* Envelope Animations */
+    .envelope-wrapper {
+      perspective: 1200px;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .envelope-wrapper:hover {
+      transform: translateY(-4px) scale(1.015);
+    }
+    .envelope-wrapper:focus-visible {
+      outline: 3px solid rgba(209, 157, 78, 0.7);
+      outline-offset: 8px;
+      border-radius: 1.5rem;
+    }
+
+    #env-flap-group {
+      transform-origin: 200px 92px;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .envelope-wrapper.is-open #env-flap-group {
+      transform: scaleY(-1);
+    }
+
+    #env-letter-group {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.6s ease 0.2s;
+    }
+    .envelope-wrapper.is-open #env-letter-group {
+      transform: translateY(-96px);
+    }
+
+    #env-seal-group {
+      transform-origin: 200px 168px;
+      transition: opacity 0.4s ease, transform 0.5s ease;
+    }
+    .envelope-wrapper.is-open #env-seal-group {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+
+    /* Locked Shake */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-8px) rotate(-1.2deg); }
+      30% { transform: translateX(8px) rotate(1.2deg); }
+      45% { transform: translateX(-6px) rotate(-0.8deg); }
+      60% { transform: translateX(6px) rotate(0.8deg); }
+      75% { transform: translateX(-3px); }
+      90% { transform: translateX(3px); }
+    }
+    .shake-now {
+      animation: gentleShake 0.55s ease-in-out !important;
+    }
+
+    /* Unlocked Glow Button */
+    @keyframes glowPulse {
+      0%, 100% {
+        box-shadow: 0 10px 30px -6px rgba(192, 86, 117, 0.55), 0 0 0 0 rgba(209, 157, 78, 0.5);
+      }
+      50% {
+        box-shadow: 0 14px 38px -4px rgba(143, 53, 81, 0.68), 0 0 0 10px rgba(209, 157, 78, 0);
+      }
+    }
+    .btn-unlocked {
+      background: linear-gradient(135deg, #c05675 0%, #8f3551 55%, #b54b69 100%);
+      animation: glowPulse 2.4s infinite;
+    }
+
+    /* Candle Flame Flicker */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-1.5deg); opacity: 0.96; }
+      25% { transform: scale(1.06, 0.94) rotate(1.5deg); opacity: 1; }
+      50% { transform: scale(0.95, 1.07) rotate(-1deg); opacity: 0.9; }
+      75% { transform: scale(1.03, 0.97) rotate(2deg); opacity: 1; }
+    }
+    .flame-anim {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: flameFlicker 1.25s ease-in-out infinite;
+    }
+    .candle-group {
+      cursor: pointer;
+      outline: none;
+    }
+    .candle-group:focus-visible .candle-body {
+      stroke: #d19d4e;
+      stroke-width: 2.5;
+    }
+    .candle-group.is-out .flame-wrap {
+      opacity: 0;
+      transform: scale(0.3);
+      pointer-events: none;
+    }
+    .flame-wrap {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+
+    /* Rising Smoke */
+    @keyframes smokeRise {
+      0% { opacity: 0; transform: translateY(0) scale(0.6); }
+      25% { opacity: 0.72; }
+      100% { opacity: 0; transform: translateY(-48px) translateX(8px) scale(2.1); }
+    }
+    .smoke-puff {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .candle-group.is-out .smoke-puff-1 {
+      animation: smokeRise 2.1s ease-out forwards;
+    }
+    .candle-group.is-out .smoke-puff-2 {
+      animation: smokeRise 2.3s ease-out 0.18s forwards;
+    }
+    .candle-group.is-out .smoke-puff-3 {
+      animation: smokeRise 2.5s ease-out 0.36s forwards;
+    }
+
+    /* Stage Transitions */
+    .stage-panel {
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stage-hidden {
+      display: none !important;
+    }
+
+    /* Code Reveal */
+    .code-drawer {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, margin 0.45s ease;
+    }
+    .code-drawer.is-open {
+      max-height: 760px;
+      opacity: 1;
+      margin-top: 1.5rem;
+    }
+
+    /* Interactive Love Cards */
+    .love-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      cursor: pointer;
+    }
+    .love-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(192, 86, 117, 0.48);
+    }
+    .love-card:focus-visible {
+      outline: 3px solid rgba(209, 157, 78, 0.65);
+      outline-offset: 3px;
+    }
+    .love-card-message {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, margin 0.4s ease;
+    }
+    .love-card.is-revealed .love-card-message {
+      max-height: 280px;
+      opacity: 1;
+      margin-top: 1rem;
+    }
+    .love-card.is-revealed {
+      background: rgba(255, 250, 246, 0.92);
+      border-color: rgba(209, 157, 78, 0.6);
+      box-shadow: 0 22px 45px -18px rgba(143, 53, 81, 0.24);
+    }
+
+    /* Toast */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-item {
+      animation: toastIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Heart Beat */
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    .heart-beat {
+      display: inline-block;
+      animation: heartPulse 1.8s ease-in-out infinite;
+    }
+
+    /* Syntax Highlighting colors */
+    .tok-kw { color: #f48fb1; }
+    .tok-var { color: #ffd580; }
+    .tok-key { color: #a5d6ff; }
+    .tok-str { color: #c3e88d; }
+    .tok-num { color: #ffcb6b; }
+    .tok-com { color: #8c7a84; font-style: italic; }
+    .tok-punc { color: #e2d4dc; }
+  </style>
+</head>
+<body class="font-cairo text-ink antialiased selection:bg-rosePrimary/20 selection:text-roseDeep">
+
+  <!-- Ambient Golden Shimmer Particles -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <!-- Fallback Internal Confetti Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2.5 w-[92vw] max-w-md pointer-events-none" aria-live="polite"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="glass-header sticky top-0 z-40 w-full">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Developer Style Badge (Right side in RTL) -->
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-ink text-goldLight border border-goldAccent/40 shadow-sm shrink-0">
+        <span class="w-2 h-2 rounded-full bg-rosePrimary animate-pulse"></span>
+        <span dir="ltr" class="font-mono text-xs sm:text-sm font-medium tracking-wide">BANAN-2027.01.11</span>
+      </div>
+
+      <!-- Controls (Left side in RTL) -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <button
+          id="closeEnvelopeBtn"
+          type="button"
+          class="hidden items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-roseDeep bg-white/80 hover:bg-white border border-rosePrimary/25 shadow-sm transition-all duration-200 cursor-pointer"
+          aria-label="إغلاق الظرف والعودة لشاشة البداية"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span>إغلاق الظرف</span>
+        </button>
+
+        <button
+          id="soundToggleBtn"
+          type="button"
+          class="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-ink bg-white/80 hover:bg-white border border-goldAccent/35 shadow-sm transition-all duration-200 cursor-pointer"
+          aria-label="كتم أو تشغيل المؤثرات الصوتية"
+          aria-pressed="true"
+        >
+          <svg id="soundOnIcon" class="w-4 h-4 text-rosePrimary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="soundOffIcon" class="hidden w-4 h-4 text-ink/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+          <span id="soundToggleLabel" class="hidden sm:inline">الصوت يعمل</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- ==========================================
+         STAGE 1: LOCKED ENVELOPE & TIME-LOCK
+         ========================================== -->
+    <section id="stage1" class="stage-panel flex flex-col items-center text-center min-h-[calc(100vh-8rem)] justify-center">
+      <!-- Date Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-goldAccent/40 shadow-sm mb-5">
+        <svg class="w-4 h-4 text-goldAccent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.39 7.36H22l-6.19 4.5L18.18 21 12 16.5 5.82 21l2.37-7.14L2 9.36h7.61L12 2z" />
+        </svg>
+        <span dir="ltr" class="font-mono text-sm font-semibold text-roseDeep tracking-wider">11 / 01 / 2027</span>
+      </div>
+
+      <!-- Heading -->
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-roseDeep leading-tight mb-3">
+        إلى حبيبتي <span class="text-rosePrimary">بنان</span>
+        <span class="heart-beat text-rosePrimary mr-1" aria-hidden="true">♥</span>
+      </h1>
+
+      <!-- Intro Message -->
+      <p class="max-w-xl text-base sm:text-lg text-ink/85 leading-relaxed mb-3 px-2">
+        صنعتُ لكِ هذا الركن الصغير من قلبي، وخبّأتُ فيه كلماتٍ لا تليق إلا بأجمل إنسانة في حياتي.
+        رسالةٌ تنبض بالحب، بانتظار اللحظة التي يضيء فيها يوم ميلادكِ لتُفتح لكِ وحدكِ.
+      </p>
+
+      <!-- 3D SVG Envelope -->
+      <div class="w-full max-w-[360px] sm:max-w-[400px] mx-auto -mt-5 mb-4 animate-float" id="envelopeFloatWrap">
+        <div
+          id="envelopeTrigger"
+          class="envelope-wrapper relative select-none"
+          role="button"
+          tabindex="0"
+          aria-label="ظرف رسالة عيد ميلاد بنان"
+        >
+          <!-- Small Lock Icon Badge (Visible while locked) -->
+          <div id="envelopeLockBadge" class="absolute top-[25%] left-3 sm:left-4 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink text-goldLight text-xs font-semibold shadow-lg border border-goldAccent/50">
+            <svg class="w-3.5 h-3.5 text-goldAccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span>مقفل زمنياً</span>
+          </div>
+
+          <svg viewBox="0 0 400 280" class="w-full h-auto drop-shadow-[0_24px_35px_rgba(143,53,81,0.22)] overflow-visible" aria-hidden="true">
+            <defs>
+              <linearGradient id="envBackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f5dde4" />
+                <stop offset="100%" stop-color="#e7bcc8" />
+              </linearGradient>
+              <linearGradient id="envSideGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff4f0" />
+                <stop offset="100%" stop-color="#f4dce2" />
+              </linearGradient>
+              <linearGradient id="envSideGradR" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fff4f0" />
+                <stop offset="100%" stop-color="#f1d3dc" />
+              </linearGradient>
+              <linearGradient id="envBottomGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fffaf6" />
+                <stop offset="100%" stop-color="#f4dde4" />
+              </linearGradient>
+              <linearGradient id="envFlapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#c05675" />
+                <stop offset="100%" stop-color="#8f3551" />
+              </linearGradient>
+              <linearGradient id="goldSealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f7e7c4" />
+                <stop offset="45%" stop-color="#d19d4e" />
+                <stop offset="100%" stop-color="#a8762c" />
+              </linearGradient>
+              <linearGradient id="letterPaperGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#fff5ef" />
+              </linearGradient>
+              <clipPath id="envelopeInteriorClip">
+                <rect x="20" y="10" width="360" height="250" rx="16" />
+              </clipPath>
+            </defs>
+
+            <!-- Soft Ground Shadow -->
+            <ellipse cx="200" cy="272" rx="158" ry="11" fill="rgba(143, 53, 81, 0.14)" />
+
+            <!-- Envelope Back Panel -->
+            <rect x="24" y="88" width="352" height="178" rx="16" fill="url(#envBackGrad)" stroke="rgba(209,157,78,0.45)" stroke-width="1.5" />
+
+            <!-- Inner Rising Letter Card -->
+            <g id="env-letter-group">
+              <rect x="48" y="102" width="304" height="152" rx="12" fill="url(#letterPaperGrad)" stroke="#d19d4e" stroke-width="1.2" />
+              <rect x="56" y="110" width="288" height="136" rx="8" fill="none" stroke="rgba(192,86,117,0.22)" stroke-width="1" stroke-dasharray="4 4" />
+              <text x="200" y="148" text-anchor="middle" font-family="Cairo, sans-serif" font-size="22" font-weight="800" fill="#8f3551">أحبكِ يا بنان</text>
+              <text x="200" y="176" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" font-weight="600" fill="#c05675">كل عام وأنتِ أجمل أقداري ♥</text>
+              <text x="200" y="200" text-anchor="middle" font-family="Fira Code, monospace" font-size="11" fill="#d19d4e">11 / 01 / 2027</text>
+            </g>
+
+            <!-- Left & Right Front Triangular Folds -->
+            <path d="M24 102 Q24 88 38 88 L200 184 L38 266 Q24 266 24 252 Z" fill="url(#envSideGradL)" stroke="rgba(209,157,78,0.3)" stroke-width="1" />
+            <path d="M376 102 Q376 88 362 88 L200 184 L362 266 Q376 266 376 252 Z" fill="url(#envSideGradR)" stroke="rgba(209,157,78,0.3)" stroke-width="1" />
+
+            <!-- Bottom Front Triangular Fold -->
+            <path d="M28 262 L200 164 L372 262 Q368 266 358 266 L42 266 Q32 266 28 262 Z" fill="url(#envBottomGrad)" stroke="rgba(209,157,78,0.38)" stroke-width="1.2" />
+
+            <!-- Subtle Gold Trim Lines -->
+            <path d="M40 264 L200 171 L360 264" fill="none" stroke="rgba(209,157,78,0.45)" stroke-width="1" />
+
+            <!-- Top Opening Flap -->
+            <g id="env-flap-group">
+              <path d="M28 94 Q28 88 40 88 L360 88 Q372 88 372 94 L200 198 Z" fill="url(#envFlapGrad)" stroke="#d19d4e" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M44 92 L200 186 L356 92" fill="none" stroke="rgba(247,231,196,0.5)" stroke-width="1.2" />
+            </g>
+
+            <!-- Golden Wax Seal with "بنان" -->
+            <g id="env-seal-group">
+              <circle cx="200" cy="176" r="34" fill="rgba(56,32,40,0.18)" />
+              <path d="M200 140 C208 139, 214 144, 222 146 C229 148, 236 155, 236 164 C236 172, 240 178, 235 186 C230 194, 224 198, 216 202 C209 205, 204 209, 196 207 C188 205, 180 202, 174 195 C168 188, 163 181, 165 171 C167 161, 169 152, 178 147 C186 142, 192 141, 200 140 Z" fill="url(#goldSealGrad)" stroke="#fff3d6" stroke-width="1.2" />
+              <circle cx="200" cy="174" r="26" fill="none" stroke="rgba(143,53,81,0.35)" stroke-width="1.4" stroke-dasharray="3 2" />
+              <text x="200" y="180" text-anchor="middle" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#5e2336">بنان</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Countdown Box (Shown only before target time) -->
+      <div id="countdownBox" class="glass-card rounded-3xl px-5 py-4 sm:px-7 sm:py-5 mb-5 w-full max-w-lg">
+        <p class="text-xs sm:text-sm font-bold text-roseDeep/85 mb-3.5 flex items-center justify-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-goldAccent"></span>
+          <span>العدّ التنازلي للحظة فتح قلبكِ (12:00 صباحاً بتوقيتكِ)</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-goldAccent"></span>
+        </p>
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-4" dir="ltr">
+          <div class="rounded-2xl bg-white/75 border border-goldAccent/25 py-3 px-1 shadow-inner">
+            <div id="cdDays" class="font-mono text-2xl sm:text-3xl font-bold text-roseDeep leading-none">00</div>
+            <div class="font-cairo text-[11px] sm:text-xs font-semibold text-[#4f323c] mt-1.5">أيام</div>
+          </div>
+          <div class="rounded-2xl bg-white/75 border border-goldAccent/25 py-3 px-1 shadow-inner">
+            <div id="cdHours" class="font-mono text-2xl sm:text-3xl font-bold text-roseDeep leading-none">00</div>
+            <div class="font-cairo text-[11px] sm:text-xs font-semibold text-[#4f323c] mt-1.5">ساعات</div>
+          </div>
+          <div class="rounded-2xl bg-white/75 border border-goldAccent/25 py-3 px-1 shadow-inner">
+            <div id="cdMinutes" class="font-mono text-2xl sm:text-3xl font-bold text-roseDeep leading-none">00</div>
+            <div class="font-cairo text-[11px] sm:text-xs font-semibold text-[#4f323c] mt-1.5">دقائق</div>
+          </div>
+          <div class="rounded-2xl bg-white/75 border border-goldAccent/25 py-3 px-1 shadow-inner">
+            <div id="cdSeconds" class="font-mono text-2xl sm:text-3xl font-bold text-rosePrimary leading-none">00</div>
+            <div class="font-cairo text-[11px] sm:text-xs font-semibold text-[#4f323c] mt-1.5">ثوانٍ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Entry / Open Button -->
+      <button
+        id="openEnvelopeBtn"
+        type="button"
+        class="select-none inline-flex items-center justify-center gap-2.5 px-7 sm:px-9 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-bold text-[#fff8f4] bg-[#643947] border border-[#d19d4e]/60 shadow-lg transition-all duration-300 cursor-not-allowed"
+        aria-disabled="true"
+      >
+        <svg id="btnLockIcon" class="w-4 h-4 sm:w-5 sm:h-5 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <span id="openBtnLabel">مغلق حتى 12:00 صباحاً يوم ميلادكِ</span>
+      </button>
+
+      <p id="stage1Hint" class="mt-4 text-xs sm:text-sm text-[#5a3b45]">
+        انقري على الظرف أو الزر لمعرفة الوقت المتبقي على المفاجأة ✨
+      </p>
+    </section>
+
+    <!-- ==========================================
+         STAGE 2: INTERACTIVE LOVE & CELEBRATION
+         ========================================== -->
+    <section id="stage2" class="stage-panel stage-hidden space-y-8 sm:space-y-10 pb-14">
+
+      <!-- 1. HERO CARD -->
+      <div class="glass-card rounded-[2rem] p-6 sm:p-10 md:p-12 text-center relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-rosePrimary/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-16 -left-16 w-52 h-52 rounded-full bg-goldAccent/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldLight/60 border border-goldAccent/45 text-roseDeep text-xs sm:text-sm font-bold mb-5">
+            <span>عيد ميلاد سعيد يا أجمل قدر</span>
+            <span dir="ltr" class="font-mono">2027/01/11</span>
+          </span>
+
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-roseDeep leading-tight mb-5">
+            كل عام وأنتِ نبض قلبي يا <span class="text-rosePrimary">بنان</span>
+          </h2>
+
+          <p class="max-w-2xl mx-auto text-base sm:text-lg text-ink/90 leading-loose mb-8">
+            يا بنان، يا من غيّرتِ معنى الأيام وجعلتِ لكل صباحٍ طعماً يشبه الدفء والطمأنينة…
+            في يوم ميلادكِ هذا، أقف عاجزاً عن جمع كل ما في قلبي لكِ في جملةٍ واحدة، لأنكِ لستِ مجرّد شخصٍ أحببته،
+            بل أنتِ البيت الذي أعود إليه حين يتعبني العالم، والضحكة التي تضيء أوقاتي، والدعوة الصادقة التي أبدأ بها كل سنةٍ جديدة.
+            كل عام وأنتِ بخير، وكل عام وقلبي ينبض باسمكِ أكثر مما مضى.
+          </p>
+
+          <!-- Live Elapsed Counter since 2027-01-11T00:00:00 -->
+          <div class="max-w-lg mx-auto rounded-2xl bg-white/75 border border-goldAccent/35 p-4 sm:p-5 mb-8 shadow-sm">
+            <p class="text-xs sm:text-sm font-bold text-rosePrimary mb-3">
+              الوقت المنقضي منذ لحظة بداية عيد ميلادكِ (2027/01/11)
+            </p>
+            <div class="grid grid-cols-4 gap-2 sm:gap-3" dir="ltr">
+              <div class="rounded-xl bg-cream py-2.5 px-1 border border-rosePrimary/15">
+                <div id="elDays" class="font-mono text-xl sm:text-2xl font-bold text-roseDeep">00</div>
+                <div class="font-cairo text-[11px] font-semibold text-[#5a3b45] mt-1">أيام</div>
+              </div>
+              <div class="rounded-xl bg-cream py-2.5 px-1 border border-rosePrimary/15">
+                <div id="elHours" class="font-mono text-xl sm:text-2xl font-bold text-roseDeep">00</div>
+                <div class="font-cairo text-[11px] font-semibold text-[#5a3b45] mt-1">ساعات</div>
+              </div>
+              <div class="rounded-xl bg-cream py-2.5 px-1 border border-rosePrimary/15">
+                <div id="elMinutes" class="font-mono text-xl sm:text-2xl font-bold text-roseDeep">00</div>
+                <div class="font-cairo text-[11px] font-semibold text-[#5a3b45] mt-1">دقائق</div>
+              </div>
+              <div class="rounded-xl bg-cream py-2.5 px-1 border border-rosePrimary/15">
+                <div id="elSeconds" class="font-mono text-xl sm:text-2xl font-bold text-rosePrimary">00</div>
+                <div class="font-cairo text-[11px] font-semibold text-[#5a3b45] mt-1">ثوانٍ</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <button
+              id="loveMoreBtn"
+              type="button"
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-bold text-white bg-gradient-to-l from-rosePrimary to-roseDeep hover:brightness-110 shadow-lg shadow-rosePrimary/25 transition-all duration-200 cursor-pointer active:scale-95"
+            >
+              <span>أحبكِ أكثر!</span>
+              <span aria-hidden="true">💖</span>
+            </button>
+
+            <button
+              id="toggleCodeBtn"
+              type="button"
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-bold text-roseDeep bg-white/85 hover:bg-white border border-goldAccent/50 shadow-sm transition-all duration-200 cursor-pointer active:scale-95"
+              aria-expanded="false"
+              aria-controls="loveCodeDrawer"
+            >
+              <svg class="w-4 h-4 text-goldAccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+              <span id="toggleCodeLabel">عرض كود الحب</span>
+            </button>
+          </div>
+
+          <!-- 2. TOGGLEABLE LOVE CODE CARD -->
+          <div id="loveCodeDrawer" class="code-drawer text-right">
+            <div class="rounded-2xl overflow-hidden bg-[#22141a] border border-goldAccent/40 shadow-2xl text-left" dir="ltr">
+              <!-- Editor Header -->
+              <div class="flex items-center justify-between px-4 py-3 bg-[#1a0f14] border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-[#ff5f56]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#27c93f]"></span>
+                  <span class="ml-2 font-mono text-xs sm:text-sm text-goldLight/90">banan_birthday.js</span>
+                </div>
+                <button
+                  id="copyCodeBtn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-goldLight text-xs font-cairo font-semibold transition-colors cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <span>نسخ الكود</span>
+                </button>
+              </div>
+              <!-- Code Body -->
+              <pre class="p-4 sm:p-6 overflow-x-auto font-mono text-xs sm:text-sm leading-relaxed text-[#f7e7c4]"><code id="loveCodeBlock"><span class="tok-com">// كود حب مكتوب خصيصاً لكِ يا بنان</span>
+<span class="tok-kw">const</span> <span class="tok-var">bananBirthday</span> <span class="tok-punc">=</span> <span class="tok-punc">{</span>
+  <span class="tok-key">name</span><span class="tok-punc">:</span> <span class="tok-str">"بنان"</span><span class="tok-punc">,</span>
+  <span class="tok-key">date</span><span class="tok-punc">:</span> <span class="tok-str">"2027/01/11"</span><span class="tok-punc">,</span>
+  <span class="tok-key">title</span><span class="tok-punc">:</span> <span class="tok-str">"نبض قلبي وأجمل أقداري"</span><span class="tok-punc">,</span>
+  <span class="tok-key">myLove</span><span class="tok-punc">:</span> <span class="tok-num">Infinity</span><span class="tok-punc">,</span>
+  <span class="tok-key">alwaysTogether</span><span class="tok-punc">:</span> <span class="tok-num">true</span><span class="tok-punc">,</span>
+  <span class="tok-key">wishes</span><span class="tok-punc">:</span> <span class="tok-punc">[</span>
+    <span class="tok-str">"ضحكة لا تفارق وجهكِ الجميل"</span><span class="tok-punc">,</span>
+    <span class="tok-str">"راحة بال وطمأنينة تملأ قلبكِ"</span><span class="tok-punc">,</span>
+    <span class="tok-str">"نجاح يليق بروحكِ النقية"</span><span class="tok-punc">,</span>
+    <span class="tok-str">"أن أبقى بقربكِ في كل أعوامكِ القادمة"</span>
+  <span class="tok-punc">],</span>
+  <span class="tok-key">promise</span><span class="tok-punc">:</span> <span class="tok-punc">()</span> <span class="tok-kw">=&gt;</span> <span class="tok-str">"سأظل أحبكِ أكثر مع كل نبضة"</span>
+<span class="tok-punc">};</span>
+
+<span class="tok-var">console</span><span class="tok-punc">.</span><span class="tok-key">log</span><span class="tok-punc">(</span><span class="tok-str">`كل عام وأنتِ بخير يا ${bananBirthday.name} ♥`</span><span class="tok-punc">);</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. INTERACTIVE BIRTHDAY CAKE -->
+      <div class="glass-card rounded-[2rem] p-6 sm:p-10 text-center">
+        <span class="text-xs sm:text-sm font-bold text-goldAccent tracking-wide">تمنّي أمنية جميلة لعامكِ الجديد</span>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-roseDeep mt-1 mb-2">كعكة عيد ميلادكِ يا بنان</h3>
+        <p class="text-sm sm:text-base text-[#472b34] mb-6">
+          انقري على كل شمعة لإطفائها (أو اضغطي Enter/Space عند تحديدها)، وشاهدي المفاجأة عند انطفائها جميعاً!
+        </p>
+
+        <!-- Cake SVG -->
+        <div class="w-full max-w-[340px] mx-auto my-2">
+          <svg viewBox="0 0 360 280" class="w-full h-auto drop-shadow-[0_18px_28px_rgba(143,53,81,0.16)]" aria-label="كعكة عيد ميلاد بثلاث شموع تفاعلية">
+            <defs>
+              <linearGradient id="cakePlateGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f7e7c4" />
+                <stop offset="50%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#e5c17d" />
+              </linearGradient>
+              <linearGradient id="tierBottomGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#c85f7e" />
+                <stop offset="100%" stop-color="#8f3551" />
+              </linearGradient>
+              <linearGradient id="tierTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#df829d" />
+                <stop offset="100%" stop-color="#b64d6d" />
+              </linearGradient>
+              <linearGradient id="frostingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fffaf6" />
+                <stop offset="100%" stop-color="#f5e3da" />
+              </linearGradient>
+              <radialGradient id="flameGlow" cx="50%" cy="60%" r="50%">
+                <stop offset="0%" stop-color="#fff7c2" />
+                <stop offset="55%" stop-color="#f5b342" />
+                <stop offset="100%" stop-color="#e86f38" stop-opacity="0.9" />
+              </radialGradient>
+            </defs>
+
+            <!-- Plate Shadow -->
+            <ellipse cx="180" cy="256" rx="145" ry="14" fill="rgba(56,32,40,0.1)" />
+            <!-- Golden Cake Plate -->
+            <ellipse cx="180" cy="248" rx="142" ry="16" fill="url(#cakePlateGrad)" stroke="#d19d4e" stroke-width="1.5" />
+
+            <!-- Bottom Tier -->
+            <rect x="64" y="176" width="232" height="72" rx="14" fill="url(#tierBottomGrad)" />
+            <!-- Bottom Tier Gold Band -->
+            <rect x="64" y="232" width="232" height="6" fill="rgba(247,231,196,0.65)" />
+            <!-- Bottom Tier Frosting Drips -->
+            <path d="M64 176 L296 176 L296 196 Q282 212 270 194 Q256 180 244 202 Q232 216 218 194 Q202 182 188 206 Q176 218 164 195 Q148 182 134 204 Q120 218 106 194 Q92 182 80 202 Q70 210 64 194 Z" fill="url(#frostingGrad)" />
+            <!-- Bottom Tier Gold Pearls -->
+            <g fill="#f7e7c4" stroke="#d19d4e" stroke-width="0.7">
+              <circle cx="94" cy="218" r="4" />
+              <circle cx="130" cy="218" r="4" />
+              <circle cx="166" cy="218" r="4" />
+              <circle cx="194" cy="218" r="4" />
+              <circle cx="230" cy="218" r="4" />
+              <circle cx="266" cy="218" r="4" />
+            </g>
+
+            <!-- Top Tier -->
+            <rect x="98" y="114" width="164" height="64" rx="12" fill="url(#tierTopGrad)" />
+            <!-- Top Tier Frosting Drips -->
+            <path d="M98 114 L262 114 L262 132 Q248 148 236 130 Q222 120 208 140 Q194 152 180 132 Q166 118 152 142 Q138 154 124 132 Q110 120 98 134 Z" fill="url(#frostingGrad)" />
+            <!-- Top Surface Ellipse -->
+            <ellipse cx="180" cy="114" rx="82" ry="12" fill="#fffaf6" stroke="rgba(209,157,78,0.35)" stroke-width="1" />
+            <!-- Heart Emblem on Cake -->
+            <text x="180" y="164" text-anchor="middle" font-family="Cairo, sans-serif" font-size="14" font-weight="800" fill="#f7e7c4">بنان ♥</text>
+
+            <!-- Candle 1 (Left) -->
+            <g class="candle-group" data-candle="0" role="button" tabindex="0" aria-label="الشمعة الأولى - انقري لإطفائها" aria-pressed="false">
+              <g class="smoke-layer">
+                <circle class="smoke-puff smoke-puff-1" cx="136" cy="56" r="5" fill="#d8ccd1" />
+                <circle class="smoke-puff smoke-puff-2" cx="140" cy="52" r="4" fill="#c7b8be" />
+                <circle class="smoke-puff smoke-puff-3" cx="133" cy="48" r="5.5" fill="#e5d9de" />
+              </g>
+              <rect class="candle-body" x="129" y="68" width="14" height="46" rx="5" fill="#fff3d6" stroke="#d19d4e" stroke-width="1.2" />
+              <path d="M129 82 L143 74 M129 94 L143 86 M129 106 L143 98" stroke="#c05675" stroke-width="2" opacity="0.55" />
+              <line x1="136" y1="68" x2="136" y2="60" stroke="#382028" stroke-width="2" stroke-linecap="round" />
+              <g class="flame-wrap">
+                <ellipse cx="136" cy="48" rx="12" ry="16" fill="rgba(245,179,66,0.22)" />
+                <path class="flame-anim" d="M136 33 C143 44, 145 55, 136 60 C127 55, 129 44, 136 33 Z" fill="url(#flameGlow)" />
+                <ellipse cx="136" cy="52" rx="3" ry="5" fill="#fffdf0" />
+              </g>
+            </g>
+
+            <!-- Candle 2 (Center) -->
+            <g class="candle-group" data-candle="1" role="button" tabindex="0" aria-label="الشمعة الثانية - انقري لإطفائها" aria-pressed="false">
+              <g class="smoke-layer">
+                <circle class="smoke-puff smoke-puff-1" cx="180" cy="48" r="5.5" fill="#d8ccd1" />
+                <circle class="smoke-puff smoke-puff-2" cx="184" cy="44" r="4.5" fill="#c7b8be" />
+                <circle class="smoke-puff smoke-puff-3" cx="176" cy="40" r="6" fill="#e5d9de" />
+              </g>
+              <rect class="candle-body" x="173" y="60" width="14" height="54" rx="5" fill="#f7e7c4" stroke="#c05675" stroke-width="1.2" />
+              <path d="M173 74 L187 66 M173 88 L187 80 M173 102 L187 94" stroke="#c05675" stroke-width="2" opacity="0.65" />
+              <line x1="180" y1="60" x2="180" y2="52" stroke="#382028" stroke-width="2" stroke-linecap="round" />
+              <g class="flame-wrap">
+                <ellipse cx="180" cy="40" rx="13" ry="17" fill="rgba(245,179,66,0.24)" />
+                <path class="flame-anim" style="animation-delay:0.25s" d="M180 24 C187 36, 189 47, 180 52 C171 47, 173 36, 180 24 Z" fill="url(#flameGlow)" />
+                <ellipse cx="180" cy="44" rx="3.2" ry="5.2" fill="#fffdf0" />
+              </g>
+            </g>
+
+            <!-- Candle 3 (Right) -->
+            <g class="candle-group" data-candle="2" role="button" tabindex="0" aria-label="الشمعة الثالثة - انقري لإطفائها" aria-pressed="false">
+              <g class="smoke-layer">
+                <circle class="smoke-puff smoke-puff-1" cx="224" cy="56" r="5" fill="#d8ccd1" />
+                <circle class="smoke-puff smoke-puff-2" cx="228" cy="52" r="4" fill="#c7b8be" />
+                <circle class="smoke-puff smoke-puff-3" cx="220" cy="48" r="5.5" fill="#e5d9de" />
+              </g>
+              <rect class="candle-body" x="217" y="68" width="14" height="46" rx="5" fill="#fff3d6" stroke="#d19d4e" stroke-width="1.2" />
+              <path d="M217 82 L231 74 M217 94 L231 86 M217 106 L231 98" stroke="#c05675" stroke-width="2" opacity="0.55" />
+              <line x1="224" y1="68" x2="224" y2="60" stroke="#382028" stroke-width="2" stroke-linecap="round" />
+              <g class="flame-wrap">
+                <ellipse cx="224" cy="48" rx="12" ry="16" fill="rgba(245,179,66,0.22)" />
+                <path class="flame-anim" style="animation-delay:0.45s" d="M224 33 C231 44, 233 55, 224 60 C215 55, 217 44, 224 33 Z" fill="url(#flameGlow)" />
+                <ellipse cx="224" cy="52" rx="3" ry="5" fill="#fffdf0" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Candle Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
+          <button
+            id="blowAllBtn"
+            type="button"
+            class="px-6 py-2.5 rounded-full text-sm font-bold text-white bg-rosePrimary hover:bg-roseDeep shadow-md transition-all cursor-pointer active:scale-95"
+          >
+            أطفئي جميع الشموع ✨
+          </button>
+          <button
+            id="relightBtn"
+            type="button"
+            class="hidden px-6 py-2.5 rounded-full text-sm font-bold text-roseDeep bg-goldLight/80 hover:bg-goldLight border border-goldAccent/50 shadow-sm transition-all cursor-pointer active:scale-95"
+          >
+            أشعلي الشموع مجدداً 🔥
+          </button>
+        </div>
+
+        <!-- Secret Love Message after all candles are out -->
+        <div id="secretCakeMsg" class="hidden max-w-xl mx-auto mt-6 rounded-2xl bg-gradient-to-br from-rosePrimary/10 to-goldLight/45 border border-goldAccent/45 p-5 sm:p-6 transition-all">
+          <p class="text-sm font-bold text-goldAccent mb-1.5">✨ الرسالة السرية بعد إطفاء الشموع ✨</p>
+          <p class="text-base sm:text-lg font-semibold text-roseDeep leading-relaxed">
+            «أمنيتي الوحيدة في عيد ميلادكِ هذا… أن تبقى عيناكِ لامعتين بالسعادة دائماً،
+            وأن يكون لي في كل سنةٍ قادمة نصيبٌ من ضحكتكِ وقربكِ. أحبكِ يا بنان أكثر مما تتخيلين!»
+          </p>
+        </div>
+      </div>
+
+      <!-- 4. THREE INTERACTIVE LOVE CARDS -->
+      <div>
+        <div class="text-center mb-6">
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-roseDeep">ثلاث رسائل غرام لكِ في 2027</h3>
+          <p class="text-sm sm:text-base text-[#4f323c] mt-1.5">انقري على كل بطاقة لتنكشف لكِ اعترافاتي الدافئة</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Card 1 -->
+          <div class="love-card glass-card rounded-3xl p-6 text-center" role="button" tabindex="0" aria-expanded="false" data-card="0">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-[#c05675]/15 text-[#8f3551] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </div>
+            <h4 class="text-xl font-extrabold text-roseDeep">أنتِ كل دنيتي</h4>
+            <p class="card-hint text-xs font-semibold text-[#9e6e24] mt-2">انقري لكشف الرسالة</p>
+            <div class="love-card-message text-sm sm:text-base text-ink/85 leading-relaxed border-t border-goldAccent/25 pt-3">
+              منذ دخلتِ حياتي يا بنان وأنا أرى الدنيا بعيونٍ أخرى. صار للسكينة صوت يشبه صوتكِ،
+              وللفرح شكل يشبه ابتسامتكِ. أنتِ اختياري الأول والأجمل في كل عام، ولا شيء يضاهي مكانتكِ في قلبي.
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="love-card glass-card rounded-3xl p-6 text-center" role="button" tabindex="0" aria-expanded="false" data-card="1">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-[#d19d4e]/20 text-[#9e6e24] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.39 7.36H22l-6.19 4.5L18.18 21 12 16.5 5.82 21l2.37-7.14L2 9.36h7.61L12 2z" />
+              </svg>
+            </div>
+            <h4 class="text-xl font-extrabold text-roseDeep">عشقي لكِ يكبر</h4>
+            <p class="card-hint text-xs font-semibold text-[#9e6e24] mt-2">انقري لكشف الرسالة</p>
+            <div class="love-card-message text-sm sm:text-base text-ink/85 leading-relaxed border-t border-goldAccent/25 pt-3">
+              ظننتُ أنني أحببتكِ بأقصى ما يمكنني، ثم جاء عام 2027 لأكتشف أن عشقي لكِ لا يعرف سقفاً.
+              كل تفصيلة صغيرة فيكِ، من رقتكِ إلى طيبة قلبكِ، تجعلني أقع في حبكِ من جديد كل يوم.
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="love-card glass-card rounded-3xl p-6 text-center" role="button" tabindex="0" aria-expanded="false" data-card="2">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-[#8f3551]/15 text-[#8f3551] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z" />
+              </svg>
+            </div>
+            <h4 class="text-xl font-extrabold text-roseDeep">معكِ للأبد</h4>
+            <p class="card-hint text-xs font-semibold text-[#9e6e24] mt-2">انقري لكشف الرسالة</p>
+            <div class="love-card-message text-sm sm:text-base text-ink/85 leading-relaxed border-t border-goldAccent/25 pt-3">
+              أعدكِ بأن أبقى سندكِ ورفيق دربكِ في الضحك قبل التعب، وفي البدايات الجميلة قبل التحديات.
+              لن أحتفل بعيد ميلادكِ في 2027 فقط، بل أتمنى أن نعدّ الأعوام معاً ونحن نمسك بيد بعضنا للأبد.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. CLOSING LETTER -->
+      <div class="glass-card rounded-[2rem] p-7 sm:p-12 relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-l from-goldAccent via-rosePrimary to-roseDeep"></div>
+        <div class="max-w-2xl mx-auto text-center">
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-roseDeep mb-6">
+            رسالة من قلبي إلى حبيبتي بنان
+          </h3>
+          <div class="space-y-4 text-base sm:text-lg text-ink/90 leading-loose text-right sm:text-center">
+            <p>
+              حبيبتي بنان، في هذه الصفحة الصغيرة أردتُ أن أصنع لكِ تذكاراً يشبهكِ: دافئاً، رقيقاً، ومليئاً بالضوء.
+              أعلم أن الحروف مهما طالت تظل أضيق من أن تسع ما أشعر به تجاهكِ، لكنني أردتكِ أن تعرفي اليوم
+              وكل يوم أنكِ النعمة التي أشكر الله عليها في سري وعلني.
+            </p>
+            <p>
+              في عامكِ الجديد، أدعو الله أن يحقق لكِ كل ما يتمنى قلبكِ الأبيض، وأن يملأ خطواتكِ بالخير والفرح،
+              وأن تظل ابتسامتكِ الجميلة سبباً في بهجة كل من حولكِ… وسبباً في سعادتي أنا أولاً.
+            </p>
+            <p class="font-bold text-rosePrimary">
+              كل عام وأنتِ حبيبتي، وروحي، ونبض قلبي الذي لا يهدأ.
+            </p>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-goldAccent/30 flex flex-col items-center gap-1">
+            <span class="text-lg font-extrabold text-roseDeep">بكل حبي لكِ، إلى الأبد ♥</span>
+            <span dir="ltr" class="font-mono text-sm font-semibold text-goldAccent">2027/01/11</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Target date strictly: 2027-01-11 00:00:00 local device time
+      const TARGET_DATE = new Date(2027, 0, 11, 0, 0, 0, 0);
+
+      // State
+      let isSoundEnabled = true;
+      let isUnlocked = false;
+      let isEnvelopeOpen = false;
+      let wasLockedInitially = Date.now() < TARGET_DATE.getTime();
+      let audioCtx = null;
+      let timerInterval = null;
+      const candleState = [true, true, true]; // true = lit, false = out
+
+      // DOM References
+      const stage1 = document.getElementById('stage1');
+      const stage2 = document.getElementById('stage2');
+      const closeEnvelopeBtn = document.getElementById('closeEnvelopeBtn');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundOnIcon = document.getElementById('soundOnIcon');
+      const soundOffIcon = document.getElementById('soundOffIcon');
+      const soundToggleLabel = document.getElementById('soundToggleLabel');
+
+      const envelopeFloatWrap = document.getElementById('envelopeFloatWrap');
+      const envelopeTrigger = document.getElementById('envelopeTrigger');
+      const envelopeLockBadge = document.getElementById('envelopeLockBadge');
+      const countdownBox = document.getElementById('countdownBox');
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+      const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+      const btnLockIcon = document.getElementById('btnLockIcon');
+      const openBtnLabel = document.getElementById('openBtnLabel');
+      const stage1Hint = document.getElementById('stage1Hint');
+
+      const elDays = document.getElementById('elDays');
+      const elHours = document.getElementById('elHours');
+      const elMinutes = document.getElementById('elMinutes');
+      const elSeconds = document.getElementById('elSeconds');
+
+      const loveMoreBtn = document.getElementById('loveMoreBtn');
+      const toggleCodeBtn = document.getElementById('toggleCodeBtn');
+      const toggleCodeLabel = document.getElementById('toggleCodeLabel');
+      const loveCodeDrawer = document.getElementById('loveCodeDrawer');
+      const copyCodeBtn = document.getElementById('copyCodeBtn');
+
+      const candleGroups = document.querySelectorAll('.candle-group');
+      const blowAllBtn = document.getElementById('blowAllBtn');
+      const relightBtn = document.getElementById('relightBtn');
+      const secretCakeMsg = document.getElementById('secretCakeMsg');
+
+      const loveCards = document.querySelectorAll('.love-card');
+      const toastContainer = document.getElementById('toastContainer');
+
+      // ==========================================
+      // 1. TOAST NOTIFICATIONS (No alert/confirm)
+      // ==========================================
+      function showToast(message, type = 'info') {
+        const toast = document.createElement('div');
+        const colors = {
+          info: 'bg-[#382028] text-[#fff8f4] border-[#d19d4e]',
+          love: 'bg-[#8f3551] text-white border-[#f7e7c4]',
+          gold: 'bg-[#5c3a14] text-[#fff8f4] border-[#d19d4e]',
+        };
+        toast.className = `toast-item pointer-events-auto px-5 py-3 rounded-2xl border shadow-xl text-sm font-semibold text-center leading-snug backdrop-blur-md ${colors[type] || colors.info}`;
+        toast.textContent = message;
+        toastContainer.appendChild(toast);
+
+        // Keep max 3 toasts
+        while (toastContainer.children.length > 3) {
+          toastContainer.firstChild.remove();
+        }
+
+        setTimeout(() => {
+          toast.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          setTimeout(() => toast.remove(), 360);
+        }, 3200);
+      }
+
+      // ==========================================
+      // 2. WEB AUDIO API SYNTHESIZER
+      // ==========================================
+      function getAudioContext() {
+        if (!audioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            audioCtx = new AudioCtx();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration = 0.25, type = 'sine', volume = 0.08, delay = 0) {
+        if (!isSoundEnabled) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.03);
+      }
+
+      function playLockedSound() {
+        playTone(280, 0.14, 'triangle', 0.06, 0);
+        playTone(230, 0.22, 'triangle', 0.055, 0.11);
+      }
+
+      function playChime() {
+        playTone(587.33, 0.35, 'sine', 0.06, 0);
+        playTone(880.0, 0.45, 'sine', 0.05, 0.09);
+      }
+
+      function playCandlePuff() {
+        if (!isSoundEnabled) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const bufferSize = Math.floor(ctx.sampleRate * 0.22);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(650, ctx.currentTime);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.09, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start();
+      }
+
+      function playWelcomeMelody() {
+        // Gentle warm music-box melody
+        const notes = [
+          { f: 392.0, t: 0.00, d: 0.30 }, // G4
+          { f: 440.0, t: 0.28, d: 0.30 }, // A4
+          { f: 523.25, t: 0.56, d: 0.40 }, // C5
+          { f: 493.88, t: 0.96, d: 0.45 }, // B4
+          { f: 659.25, t: 1.42, d: 0.36 }, // E5
+          { f: 587.33, t: 1.78, d: 0.36 }, // D5
+          { f: 783.99, t: 2.14, d: 0.75 }, // G5
+        ];
+        notes.forEach((n) => playTone(n.f, n.d, 'sine', 0.065, n.t));
+      }
+
+      function updateSoundButtonUI() {
+        soundToggleBtn.setAttribute('aria-pressed', String(isSoundEnabled));
+        soundOnIcon.classList.toggle('hidden', !isSoundEnabled);
+        soundOffIcon.classList.toggle('hidden', isSoundEnabled);
+        soundToggleLabel.textContent = isSoundEnabled ? 'الصوت يعمل' : 'الصوت مكتوم';
+      }
+
+      soundToggleBtn.addEventListener('click', () => {
+        isSoundEnabled = !isSoundEnabled;
+        updateSoundButtonUI();
+        if (isSoundEnabled) {
+          playChime();
+          showToast('تم تشغيل المؤثرات الصوتية ✨', 'gold');
+        } else {
+          showToast('تم كتم المؤثرات الصوتية', 'info');
+        }
+      });
+
+      // ==========================================
+      // 3. CONFETTI (canvas-confetti + Internal Fallback)
+      // ==========================================
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const cfCtx = confettiCanvas.getContext('2d');
+      let fallbackParticles = [];
+      let fallbackRaf = null;
+
+      function resizeCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        confettiCanvas.width = w * dpr;
+        confettiCanvas.height = h * dpr;
+        confettiCanvas.style.width = w + 'px';
+        confettiCanvas.style.height = h + 'px';
+        cfCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        ambientCanvas.width = w * dpr;
+        ambientCanvas.height = h * dpr;
+        ambientCanvas.style.width = w + 'px';
+        ambientCanvas.style.height = h + 'px';
+        ambCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function launchInternalConfetti(count = 85) {
+        const colors = ['#c05675', '#8f3551', '#d19d4e', '#f7e7c4', '#e89eb3', '#ffffff'];
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        for (let i = 0; i < count; i++) {
+          fallbackParticles.push({
+            x: w * 0.5 + (Math.random() - 0.5) * 180,
+            y: h * 0.42,
+            vx: (Math.random() - 0.5) * 13,
+            vy: -Math.random() * 11 - 4,
+            size: Math.random() * 7 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.22,
+            life: 1,
+          });
+        }
+        if (!fallbackRaf) {
+          stepFallbackConfetti();
+        }
+      }
+
+      function stepFallbackConfetti() {
+        cfCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        fallbackParticles = fallbackParticles.filter((p) => p.life > 0.02 && p.y < window.innerHeight + 30);
+        for (const p of fallbackParticles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.26;
+          p.vx *= 0.99;
+          p.rot += p.vr;
+          p.life -= 0.008;
+          cfCtx.save();
+          cfCtx.translate(p.x, p.y);
+          cfCtx.rotate(p.rot);
+          cfCtx.globalAlpha = Math.max(0, p.life);
+          cfCtx.fillStyle = p.color;
+          cfCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          cfCtx.restore();
+        }
+        if (fallbackParticles.length > 0) {
+          fallbackRaf = requestAnimationFrame(stepFallbackConfetti);
+        } else {
+          fallbackRaf = null;
+        }
+      }
+
+      function fireCelebrationConfetti(intensity = 'normal') {
+        const colors = ['#c05675', '#8f3551', '#d19d4e', '#f7e7c4', '#f2a4b8'];
+        if (typeof window.confetti === 'function') {
+          try {
+            const count = intensity === 'big' ? 110 : 65;
+            window.confetti({
+              particleCount: count,
+              spread: 85,
+              origin: { y: 0.62 },
+              colors,
+            });
+            if (intensity === 'big') {
+              setTimeout(() => {
+                window.confetti({ particleCount: 55, angle: 60, spread: 65, origin: { x: 0.08, y: 0.68 }, colors });
+                window.confetti({ particleCount: 55, angle: 120, spread: 65, origin: { x: 0.92, y: 0.68 }, colors });
+              }, 260);
+            }
+            return;
+          } catch (e) {
+            // Fall through to internal canvas
+          }
+        }
+        launchInternalConfetti(intensity === 'big' ? 120 : 75);
+      }
+
+      // ==========================================
+      // 4. AMBIENT GOLDEN SHIMMER PARTICLES
+      // ==========================================
+      const ambientCanvas = document.getElementById('ambientCanvas');
+      const ambCtx = ambientCanvas.getContext('2d');
+      const shimmerDots = [];
+      for (let i = 0; i < 42; i++) {
+        shimmerDots.push({
+          x: Math.random() * (window.innerWidth || 1200),
+          y: Math.random() * (window.innerHeight || 800),
+          r: Math.random() * 2.2 + 0.8,
+          vy: -(Math.random() * 0.35 + 0.12),
+          vx: (Math.random() - 0.5) * 0.22,
+          phase: Math.random() * Math.PI * 2,
+          isGold: Math.random() > 0.32,
+        });
+      }
+
+      function animateAmbient() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        ambCtx.clearRect(0, 0, w, h);
+        for (const d of shimmerDots) {
+          d.y += d.vy;
+          d.x += d.vx;
+          d.phase += 0.025;
+          if (d.y < -10) {
+            d.y = h + 10;
+            d.x = Math.random() * w;
+          }
+          if (d.x < -10) d.x = w + 10;
+          if (d.x > w + 10) d.x = -10;
+          const alpha = 0.22 + 0.38 * (0.5 + 0.5 * Math.sin(d.phase));
+          ambCtx.beginPath();
+          ambCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ambCtx.fillStyle = d.isGold
+            ? `rgba(209, 157, 78, ${alpha.toFixed(3)})`
+            : `rgba(192, 86, 117, ${(alpha * 0.65).toFixed(3)})`;
+          ambCtx.fill();
+        }
+        requestAnimationFrame(animateAmbient);
+      }
+
+      // ==========================================
+      // 5. TIME-LOCK & COUNTERS
+      // ==========================================
+      function pad2(n) {
+        return String(Math.max(0, Math.floor(n))).padStart(2, '0');
+      }
+
+      function getTimeParts(msDiff) {
+        const abs = Math.max(0, msDiff);
+        const totalSeconds = Math.floor(abs / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+        return { days, hours, minutes, seconds };
+      }
+
+      function formatRemainingArabic(msDiff) {
+        const { days, hours, minutes, seconds } = getTimeParts(msDiff);
+        const parts = [];
+        if (days > 0) parts.push(`${days} يوم`);
+        if (hours > 0 || days > 0) parts.push(`${hours} ساعة`);
+        parts.push(`${minutes} دقيقة`);
+        parts.push(`${seconds} ثانية`);
+        return parts.join(' و ');
+      }
+
+      function setUnlockedUI(justUnlocked = false) {
+        isUnlocked = true;
+        envelopeLockBadge.classList.add('hidden');
+        countdownBox.classList.add('hidden');
+
+        openEnvelopeBtn.classList.remove('bg-[#643947]', 'border-[#d19d4e]/60', 'cursor-not-allowed');
+        openEnvelopeBtn.classList.add('btn-unlocked', 'cursor-pointer', 'border-goldLight/60', 'hover:scale-105', 'active:scale-95');
+        openEnvelopeBtn.setAttribute('aria-disabled', 'false');
+        btnLockIcon.classList.add('hidden');
+        openBtnLabel.textContent = 'افتحي قلبي (OPEN)';
+        stage1Hint.textContent = 'حان الوقت يا بنان! انقري على الظرف أو الزر لفتح هديتكِ ♥';
+
+        if (justUnlocked) {
+          playWelcomeMelody();
+          fireCelebrationConfetti('normal');
+          showToast('كل عام وأنتِ بخير يا بنان! يمكنكِ الآن فتح الرسالة ♥', 'love');
+        }
+      }
+
+      function updateClocks() {
+        const now = Date.now();
+        const diff = TARGET_DATE.getTime() - now;
+
+        if (diff > 0) {
+          const { days, hours, minutes, seconds } = getTimeParts(diff);
+          cdDays.textContent = pad2(days);
+          cdHours.textContent = pad2(hours);
+          cdMinutes.textContent = pad2(minutes);
+          cdSeconds.textContent = pad2(seconds);
+          isUnlocked = false;
+        } else {
+          if (!isUnlocked) {
+            setUnlockedUI(wasLockedInitially);
+            wasLockedInitially = false;
+          }
+          const elapsed = now - TARGET_DATE.getTime();
+          const { days, hours, minutes, seconds } = getTimeParts(elapsed);
+          elDays.textContent = pad2(days);
+          elHours.textContent = pad2(hours);
+          elMinutes.textContent = pad2(minutes);
+          elSeconds.textContent = pad2(seconds);
+        }
+      }
+
+      // ==========================================
+      // 6. STAGE 1: ENVELOPE INTERACTION
+      // ==========================================
+      function triggerLockedFeedback() {
+        const remaining = TARGET_DATE.getTime() - Date.now();
+        playLockedSound();
+        envelopeFloatWrap.classList.remove('shake-now');
+        void envelopeFloatWrap.offsetWidth;
+        envelopeFloatWrap.classList.add('shake-now');
+        setTimeout(() => envelopeFloatWrap.classList.remove('shake-now'), 600);
+
+        showToast(`المفاجأة مغلقة حتى 12:00 صباحاً يوم ميلادكِ. المتبقي: ${formatRemainingArabic(remaining)}`, 'info');
+      }
+
+      function openSurprise() {
+        if (isEnvelopeOpen) return;
+        const nowDiff = TARGET_DATE.getTime() - Date.now();
+        if (nowDiff > 0 || !isUnlocked) {
+          triggerLockedFeedback();
+          return;
+        }
+
+        isEnvelopeOpen = true;
+        envelopeTrigger.classList.add('is-open');
+        openEnvelopeBtn.disabled = true;
+        openEnvelopeBtn.classList.add('opacity-70');
+        playWelcomeMelody();
+        fireCelebrationConfetti('big');
+
+        setTimeout(() => {
+          stage1.classList.add('stage-hidden');
+          stage2.classList.remove('stage-hidden');
+          closeEnvelopeBtn.classList.remove('hidden');
+          closeEnvelopeBtn.classList.add('inline-flex');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 1250);
+      }
+
+      function closeSurprise() {
+        isEnvelopeOpen = false;
+        envelopeTrigger.classList.remove('is-open');
+        openEnvelopeBtn.disabled = false;
+        openEnvelopeBtn.classList.remove('opacity-70');
+        stage2.classList.add('stage-hidden');
+        stage1.classList.remove('stage-hidden');
+        closeEnvelopeBtn.classList.add('hidden');
+        closeEnvelopeBtn.classList.remove('inline-flex');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        playChime();
+      }
+
+      envelopeTrigger.addEventListener('click', openSurprise);
+      envelopeTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openSurprise();
+        }
+      });
+
+      openEnvelopeBtn.addEventListener('click', openSurprise);
+      closeEnvelopeBtn.addEventListener('click', closeSurprise);
+
+      // ==========================================
+      // 7. STAGE 2: LOVE & CODE ACTIONS
+      // ==========================================
+      loveMoreBtn.addEventListener('click', () => {
+        fireCelebrationConfetti('normal');
+        playChime();
+        const messages = [
+          'أحبكِ أكثر من أمس وأقل من الغد يا بنان ♥',
+          'كل نبضة في قلبي تحمل اسمكِ الجميل ✨',
+          'أنتِ أجمل هدية أهدتني إياها الحياة 💖',
+        ];
+        const msg = messages[Math.floor(Math.random() * messages.length)];
+        showToast(msg, 'love');
+      });
+
+      toggleCodeBtn.addEventListener('click', () => {
+        const isOpen = loveCodeDrawer.classList.toggle('is-open');
+        toggleCodeBtn.setAttribute('aria-expanded', String(isOpen));
+        toggleCodeLabel.textContent = isOpen ? 'إخفاء كود الحب' : 'عرض كود الحب';
+        playChime();
+      });
+
+      function copyTextWithFallback(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(() => execFallbackCopy(text));
+        }
+        return Promise.resolve(execFallbackCopy(text));
+      }
+
+      function execFallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {}
+        document.body.removeChild(ta);
+      }
+
+      copyCodeBtn.addEventListener('click', () => {
+        const rawCode = `// كود حب مكتوب خصيصاً لكِ يا بنان
+const bananBirthday = {
+  name: "بنان",
+  date: "2027/01/11",
+  title: "نبض قلبي وأجمل أقداري",
+  myLove: Infinity,
+  alwaysTogether: true,
+  wishes: [
+    "ضحكة لا تفارق وجهكِ الجميل",
+    "راحة بال وطمأنينة تملأ قلبكِ",
+    "نجاح يليق بروحكِ النقية",
+    "أن أبقى بقربكِ في كل أعوامكِ القادمة"
+  ],
+  promise: () => "سأظل أحبكِ أكثر مع كل نبضة"
+};
+
+console.log(\`كل عام وأنتِ بخير يا \${bananBirthday.name} ♥\`);`;
+
+        copyTextWithFallback(rawCode).then(() => {
+          playChime();
+          showToast('تم نسخ كود الحب بنجاح إلى الحافظة ✨', 'gold');
+        });
+      });
+
+      // ==========================================
+      // 8. INTERACTIVE BIRTHDAY CAKE CANDLES
+      // ==========================================
+      function syncCandlesUI() {
+        let outCount = 0;
+        candleGroups.forEach((group, idx) => {
+          const isLit = candleState[idx];
+          group.classList.toggle('is-out', !isLit);
+          group.setAttribute('aria-pressed', String(!isLit));
+          if (!isLit) outCount++;
+        });
+
+        const allOut = outCount === candleState.length;
+        blowAllBtn.classList.toggle('hidden', allOut);
+        relightBtn.classList.toggle('hidden', !allOut);
+        secretCakeMsg.classList.toggle('hidden', !allOut);
+      }
+
+      function extinguishCandle(idx) {
+        if (!candleState[idx]) return;
+        candleState[idx] = false;
+        playCandlePuff();
+        syncCandlesUI();
+
+        if (candleState.every((lit) => !lit)) {
+          setTimeout(() => {
+            fireCelebrationConfetti('big');
+            playWelcomeMelody();
+            showToast('انطفأت جميع الشموع! تحقّق لكِ كل أمنية حلوة يا بنان ♥', 'love');
+          }, 260);
+        }
+      }
+
+      candleGroups.forEach((group, idx) => {
+        group.addEventListener('click', () => extinguishCandle(idx));
+        group.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            extinguishCandle(idx);
+          }
+        });
+      });
+
+      blowAllBtn.addEventListener('click', () => {
+        let anyLit = false;
+        candleState.forEach((lit, i) => {
+          if (lit) {
+            candleState[i] = false;
+            anyLit = true;
+          }
+        });
+        if (!anyLit) return;
+        playCandlePuff();
+        syncCandlesUI();
+        setTimeout(() => {
+          fireCelebrationConfetti('big');
+          playWelcomeMelody();
+          showToast('انطفأت جميع الشموع! ظهرت رسالتي السرية لكِ ✨', 'love');
+        }, 280);
+      });
+
+      relightBtn.addEventListener('click', () => {
+        candleState[0] = true;
+        candleState[1] = true;
+        candleState[2] = true;
+        syncCandlesUI();
+        playChime();
+        showToast('أُشعلت الشموع مجدداً لأمنية أخرى جميلة 🔥', 'gold');
+      });
+
+      // ==========================================
+      // 9. THREE INTERACTIVE LOVE CARDS
+      // ==========================================
+      function toggleLoveCard(card) {
+        const revealed = card.classList.toggle('is-revealed');
+        card.setAttribute('aria-expanded', String(revealed));
+        const hint = card.querySelector('.card-hint');
+        if (hint) {
+          hint.textContent = revealed ? 'انقري لإخفاء الرسالة' : 'انقري لكشف الرسالة';
+        }
+        playChime();
+      }
+
+      loveCards.forEach((card) => {
+        card.addEventListener('click', () => toggleLoveCard(card));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleLoveCard(card);
+          }
+        });
+      });
+
+      // ==========================================
+      // INIT
+      // ==========================================
+      window.addEventListener('resize', resizeCanvases);
+      resizeCanvases();
+      animateAmbient();
+      updateSoundButtonUI();
+      updateClocks();
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(updateClocks, 1000);
+    })();
+  </script>
+</body>
+</html>
